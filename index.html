@@ -217,19 +217,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .part-card { display: grid; grid-template-columns: 1fr 360px; gap: 24px; background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
 .part-card__brand { display: inline-block; background: var(--brand); color: #fff; font-weight: 800; padding: 3px 10px; border-radius: 4px; font-size: 13px; letter-spacing: 0.04em; margin-bottom: 10px; }
 .part-card__title { font-size: 24px; }
-.part-card__best { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
 
 .props { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 16px 0 0; font-size: 14px; }
 .props dt { color: var(--muted); }
 .props dd { margin: 0; font-weight: 500; }
 .props--inline { margin-bottom: 16px; }
 
-.best { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid rgb(240 102 26 / 0.2); }
-.best + .best { background: var(--ok-soft); border-color: rgb(24 136 74 / 0.2); }
-.best__title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); font-weight: 600; }
-.best__price { font-size: 22px; font-weight: 800; }
-.best__date { font-size: 13px; color: var(--muted); }
-.best--empty { color: var(--muted); }
 
 /* Таблица предложений (div-grid, на мобильных превращается в карточки) */
 .offers { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
@@ -440,7 +433,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .features { grid-template-columns: 1fr; }
   .brand-item { grid-template-columns: 1fr auto; }
   .brand-item__name { grid-column: 1 / -1; }
-  .part-card__best { grid-template-columns: 1fr 1fr; }
   .grid-2,
   .delivery { grid-template-columns: 1fr; }
 
@@ -495,7 +487,7 @@ a {text-underline-offset:4px}
 .utility-bar a {margin-left:auto;text-decoration:none;font-weight:600;color:var(--ink)}
 .site-header {background:#fff;color:var(--ink);box-shadow:0 2px 6px #20384a06;border-bottom:1px solid var(--line)}
 .site-header__inner {min-height:94px;gap:36px}
-.logo,.logo:hover {color:var(--ink);gap:10px}
+.logo,.logo:hover {color:var(--ink)}
 .logo__symbol {width:44px;height:48px;flex:none}
 .logo__text {font-size:27px;font-weight:750;letter-spacing:-1.1px}
 .logo__text small {font-size:8px;font-weight:600;letter-spacing:1.2px;opacity:1;color:var(--muted);margin-top:8px}
@@ -819,6 +811,51 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
 .site-footer__meta {max-width:none;text-align:left;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;line-height:1.5}
 @media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}}
 @media(max-width:480px){.footer-grid{grid-template-columns:1fr 1fr;gap:24px 16px}.footer-brand,.footer-address{grid-column:1/-1}.footer-logo{width:120px}}
+
+.offer-brief {align-self:start;display:grid;background:var(--surface-2);color:var(--ink);border-radius:var(--radius-sm);overflow:hidden}
+.offer-brief__item {display:grid;align-content:start;gap:5px;padding:16px 20px;background:transparent;border:0;color:var(--ink);text-decoration:none;text-align:start;font:inherit;font-size:13px;cursor:pointer}
+.offer-brief__item + .offer-brief__item {border-top:1px solid var(--line)}
+.offer-brief__item:hover,.offer-brief__item:focus-visible {background:var(--line);color:var(--ink)}
+.offer-brief__item:focus-visible {outline-offset:-3px}
+.offer-brief__item strong {font-size:22px;line-height:1.25;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.offer-brief__item .offer-brief__empty {font-size:16px}
+.offer-brief__label {font-weight:600}
+.offer-brief__action {margin-top:6px;text-decoration:underline;text-underline-offset:3px;color:var(--brand-2)}
+.offer[id]:focus {outline:2px solid var(--brand);outline-offset:-2px;background:#edf3f6}
+details > summary {position:relative;list-style:none;cursor:pointer}
+details > summary::-webkit-details-marker {display:none}
+.select::picker-icon {
+  content:"";width:7px;height:7px;box-sizing:border-box;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);color:var(--muted)
+}
+details > summary::after {
+  content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;transform:translateY(-50%);
+  background-color:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 5.5 5 5 5-5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat
+}
+details[open] > summary::after {transform:translateY(-50%) rotate(180deg)}
+.select:open::picker-icon {transform:rotate(225deg)}
+.applicability summary {display:flex;align-items:center;width:fit-content;min-height:40px;padding-right:32px}
+.applicability summary:hover {color:var(--brand)}
+.admin-order .admin-order__summary {padding-right:34px}
+@supports (appearance:base-select) {
+  .select, .select::picker(select) {appearance:base-select}
+  .select {align-items:center;gap:14px;padding:0 12px;cursor:pointer}
+  .select::picker(select) {margin-block:4px;padding:4px;background:white;color:var(--ink,#18374b);border:1px solid var(--line);border-radius:6px;box-shadow:0 5px 16px rgb(23 54 74 / .12)}
+  .select option {min-height:36px;padding:7px 12px;gap:10px;border-radius:3px;font-size:14px;cursor:pointer}
+  .select option:checked {background:#edf3f6;font-weight:600}
+  .select option:hover,.select option:focus-visible {background:#dfebf1}
+  .select option::checkmark {order:1;margin-left:auto;color:var(--brand)}
+}
+@media (max-width:980px) {
+  .offer-brief {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:481px) and (max-width:980px) {
+  .offer-brief__item + .offer-brief__item {border-top:0;border-inline-start:1px solid var(--line)}
+}
+@media (max-width:480px) {
+  .offer-brief {grid-template-columns:1fr}
+  .offer-brief__item {padding:12px}
+}
 </style></head>
 <body>
   <a class="skip-link" href="#main">К содержимому</a>
@@ -1163,7 +1200,7 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
     });
     return h(
       "div",
-      { class: `offer${offer.isOwnStock ? " offer--own" : ""}`, role: "row" },
+      { class: `offer${offer.isOwnStock ? " offer--own" : ""}`, role: "row", id: `offer-${offer.id}`, tabindex: "-1" },
       h(
         "div",
         { class: "offer__cell offer__stock-place", role: "cell" },
@@ -1317,7 +1354,6 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
   };
   var EQUIPMENT_KEY = "asp:equipment:v1";
   var FIELDS = ["manufacturer", "model", "engine", "serial"];
-  var equipmentListeners = /* @__PURE__ */ new Set();
   function readEquipment() {
     try {
       const value = JSON.parse(localStorage.getItem(EQUIPMENT_KEY) ?? "null");
@@ -1328,23 +1364,6 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
     }
   }
   var equipmentCurrent = readEquipment();
-  var equipmentStore = {
-    get: () => equipmentCurrent,
-    set(value) {
-      equipmentCurrent = value ? Object.fromEntries(FIELDS.map((key) => [key, String(value[key] ?? "").trim().slice(0, 100)])) : null;
-      try {
-        if (equipmentCurrent) localStorage.setItem(EQUIPMENT_KEY, JSON.stringify(equipmentCurrent));
-        else localStorage.removeItem(EQUIPMENT_KEY);
-      } catch {
-      }
-      for (const listener of equipmentListeners) listener(equipmentCurrent);
-    },
-    subscribe(listener) {
-      equipmentListeners.add(listener);
-      listener(equipmentCurrent);
-      return () => equipmentListeners.delete(listener);
-    }
-  };
 
   // public/js/catalogList.js
   function readListState(query) {
@@ -1705,98 +1724,6 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
     ) };
   }
 
-  // public/js/vehiclePicker.js
-  var MANUFACTURERS = ["Caterpillar", "Cummins", "Deutz", "Doosan", "Hyundai", "Volvo"];
-  function openVehiclePicker() {
-    if (document.getElementById("equipment-dialog")) return;
-    const current3 = equipmentStore.get();
-    const manufacturer = h("input", {
-      id: "eq-manufacturer",
-      name: "manufacturer",
-      list: "eq-brands",
-      placeholder: "\u041D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, Caterpillar",
-      required: true,
-      maxLength: 100,
-      value: current3?.manufacturer ?? ""
-    });
-    const model = h("input", {
-      id: "eq-model",
-      name: "model",
-      placeholder: "\u041D\u0430\u043F\u0440\u0438\u043C\u0435\u0440, \u044D\u043A\u0441\u043A\u0430\u0432\u0430\u0442\u043E\u0440 320D",
-      required: true,
-      maxLength: 100,
-      value: current3?.model ?? ""
-    });
-    const engine = h("input", {
-      id: "eq-engine",
-      name: "engine",
-      placeholder: "\u041C\u043E\u0434\u0435\u043B\u044C \u0441 \u0448\u0438\u043B\u044C\u0434\u0438\u043A\u0430 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044F",
-      maxLength: 100,
-      value: current3?.engine ?? ""
-    });
-    const serial = h("input", {
-      id: "eq-serial",
-      name: "serial",
-      placeholder: "\u0421\u0435\u0440\u0438\u0439\u043D\u044B\u0439 \u043D\u043E\u043C\u0435\u0440 \u0438\u043B\u0438 PIN \u0442\u0435\u0445\u043D\u0438\u043A\u0438",
-      maxLength: 100,
-      value: current3?.serial ?? ""
-    });
-    const field = (title, input2) => h("label", { class: "field", for: input2.id }, h("span", { class: "field__label" }, title), input2);
-    const dialog = h("dialog", { id: "equipment-dialog", class: "dialog equipment-dialog", "aria-labelledby": "eq-title" });
-    const form2 = h(
-      "form",
-      { class: "dialog__body", onSubmit: (event) => {
-        event.preventDefault();
-        if (!manufacturer.value.trim() || !model.value.trim()) {
-          (manufacturer.value.trim() ? model : manufacturer).focus();
-          return;
-        }
-        equipmentStore.set({ manufacturer: manufacturer.value, model: model.value, engine: engine.value, serial: serial.value });
-        dialog.close();
-        navigate("/selection");
-      } },
-      h(
-        "div",
-        { class: "equipment-dialog__heading" },
-        h("div", null, h("p", { class: "eyebrow" }, "\u041F\u041E\u0414\u0411\u041E\u0420 \u0417\u0410\u041F\u0427\u0410\u0421\u0422\u0415\u0419"), h("h2", { id: "eq-title" }, "\u0412\u0430\u0448\u0430 \u0441\u043F\u0435\u0446\u0442\u0435\u0445\u043D\u0438\u043A\u0430")),
-        h("button", { type: "button", class: "icon-btn", "aria-label": "\u0417\u0430\u043A\u0440\u044B\u0442\u044C", onClick: () => dialog.close() }, "\xD7")
-      ),
-      h("p", { class: "muted" }, "\u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u0442\u0435\u0445\u043D\u0438\u043A\u0443 \u0438 \u0434\u0430\u043D\u043D\u044B\u0435 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044F. \u0421\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0443 \u043F\u043E\u043D\u0430\u0434\u043E\u0431\u044F\u0442\u0441\u044F \u044D\u0442\u0438 \u0441\u0432\u0435\u0434\u0435\u043D\u0438\u044F \u0434\u043B\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u043C\u043E\u0441\u0442\u0438."),
-      h("datalist", { id: "eq-brands" }, MANUFACTURERS.map((value) => h("option", { value }))),
-      h(
-        "div",
-        { class: "equipment-fields" },
-        field("\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044C *", manufacturer),
-        field("\u041C\u043E\u0434\u0435\u043B\u044C \u0442\u0435\u0445\u043D\u0438\u043A\u0438 *", model),
-        field("\u041C\u043E\u0434\u0435\u043B\u044C \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044F", engine),
-        field("\u0421\u0435\u0440\u0438\u0439\u043D\u044B\u0439 \u043D\u043E\u043C\u0435\u0440 / PIN", serial)
-      ),
-      h("p", { class: "equipment-note" }, "\u0414\u0430\u043D\u043D\u044B\u0435 \u0441\u043E\u0445\u0440\u0430\u043D\u044F\u0442\u0441\u044F \u0432 \u044D\u0442\u043E\u043C \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435. \u0421\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u044C \u0438 \u043D\u0430\u043B\u0438\u0447\u0438\u0435 \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u0442 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442 \u043F\u0440\u0438 \u043E\u0431\u0440\u0430\u0449\u0435\u043D\u0438\u0438."),
-      h(
-        "div",
-        { class: "dialog__actions" },
-        current3 ? h("button", { type: "button", class: "btn btn--ghost", onClick: () => {
-          equipmentStore.set(null);
-          dialog.close();
-          navigate("/selection");
-        } }, "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0442\u0435\u0445\u043D\u0438\u043A\u0443") : null,
-        h("button", { type: "button", class: "btn btn--ghost", onClick: () => dialog.close() }, "\u041E\u0442\u043C\u0435\u043D\u0430"),
-        h("button", { type: "submit", class: "btn btn--primary" }, "\u0421\u043E\u0445\u0440\u0430\u043D\u0438\u0442\u044C \u0438 \u043F\u0440\u043E\u0434\u043E\u043B\u0436\u0438\u0442\u044C")
-      )
-    );
-    dialog.appendChild(form2);
-    dialog.addEventListener("close", () => dialog.remove());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) {
-        const bounds = dialog.getBoundingClientRect();
-        if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-      }
-    });
-    document.body.appendChild(dialog);
-    dialog.showModal();
-    manufacturer.focus();
-  }
-
   // public/js/views/home.js
   var BRANDS = ["Cummins", "Caterpillar", "Deutz", "Volvo", "Doosan", "Hyundai"];
   var catalogLink = (text, href = "/catalog") => h("a", { href, "data-link": true }, text);
@@ -1888,9 +1815,9 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
       )
     );
   }
-  function selectionView(main) {
+  function selectionView(main, { query }) {
     setTitle("\u041F\u043E\u0434\u0431\u043E\u0440 \u0437\u0430\u043F\u0447\u0430\u0441\u0442\u0435\u0439");
-    const equipment = equipmentStore.get();
+    const reference = [query.get("brand"), query.get("article")].filter(Boolean).join(" ");
     render(
       main,
       h("nav", { class: "breadcrumbs" }, catalogLink("\u0413\u043B\u0430\u0432\u043D\u0430\u044F", "/"), " / \u041F\u043E\u0434\u0431\u043E\u0440 \u0437\u0430\u043F\u0447\u0430\u0441\u0442\u0435\u0439"),
@@ -1900,23 +1827,6 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
         h("p", { class: "eyebrow" }, "\u041F\u041E\u0414\u0411\u041E\u0420 \u0414\u041B\u042F \u0412\u0410\u0428\u0415\u0419 \u0422\u0415\u0425\u041D\u0418\u041A\u0418"),
         h("h1", null, "\u041D\u0430\u0439\u0434\u0451\u043C \u043D\u0443\u0436\u043D\u0443\u044E \u0437\u0430\u043F\u0447\u0430\u0441\u0442\u044C"),
         h("p", { class: "intro-text" }, "\u041F\u043E\u0437\u0432\u043E\u043D\u0438\u0442\u0435 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0443. \u041F\u043E\u0434\u0431\u0435\u0440\u0451\u043C \u0434\u0435\u0442\u0430\u043B\u044C \u043F\u043E \u0438\u0441\u0445\u043E\u0434\u043D\u043E\u043C\u0443 \u043D\u043E\u043C\u0435\u0440\u0443 \u0438\u043B\u0438 \u0443\u0442\u043E\u0447\u043D\u0438\u043C \u0434\u0430\u043D\u043D\u044B\u0435, \u043A\u043E\u0442\u043E\u0440\u044B\u0435 \u043D\u0443\u0436\u043D\u044B \u0434\u043B\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u0438."),
-        equipment ? h(
-          "section",
-          { class: "equipment-summary" },
-          h(
-            "div",
-            { class: "section-heading" },
-            h("h2", null, "\u0412\u0430\u0448\u0430 \u0442\u0435\u0445\u043D\u0438\u043A\u0430"),
-            h("button", { type: "button", class: "link-btn", onClick: openVehiclePicker }, "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C")
-          ),
-          h("dl", null, [
-            ["\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044C", equipment.manufacturer],
-            ["\u041C\u043E\u0434\u0435\u043B\u044C", equipment.model],
-            ["\u0414\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044C", equipment.engine || "\u041D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D"],
-            ["\u0421\u0435\u0440\u0438\u0439\u043D\u044B\u0439 \u043D\u043E\u043C\u0435\u0440 / PIN", equipment.serial || "\u041D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D"]
-          ].map(([title, value]) => h("div", null, h("dt", null, title), h("dd", null, value)))),
-          h("p", { class: "equipment-note" }, "\u0421\u043E\u043E\u0431\u0449\u0438\u0442\u0435 \u044D\u0442\u0438 \u0434\u0430\u043D\u043D\u044B\u0435 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0443 \u043F\u043E \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0443. \u041F\u0440\u043E\u0444\u0438\u043B\u044C \u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435 \u0438 \u0435\u0449\u0451 \u043D\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u0435\u043D \u043C\u0435\u043D\u0435\u0434\u0436\u0435\u0440\u0443.")
-        ) : h("button", { type: "button", class: "btn btn--ghost", onClick: openVehiclePicker }, "\u0423\u043A\u0430\u0437\u0430\u0442\u044C \u043C\u043E\u044E \u0442\u0435\u0445\u043D\u0438\u043A\u0443"),
         h(
           "div",
           { class: "preparation-grid" },
@@ -1926,7 +1836,12 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
         h(
           "div",
           { class: "contact-callout" },
-          h("div", null, h("strong", null, "\u0421\u0432\u044F\u0437\u0430\u0442\u044C\u0441\u044F \u0441\u043E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u043E\u043C")),
+          h(
+            "div",
+            null,
+            h("strong", null, "\u041E\u0442\u0434\u0435\u043B \u0437\u0430\u043F\u0447\u0430\u0441\u0442\u0435\u0439"),
+            reference ? h("p", null, "\u0414\u043B\u044F \u043F\u0440\u043E\u0432\u0435\u0440\u043A\u0438 \u043D\u0430\u0437\u043E\u0432\u0438\u0442\u0435 \u0430\u0440\u0442\u0438\u043A\u0443\u043B ", h("strong", null, reference)) : null
+          ),
           h("a", { class: "btn btn--primary", href: "tel:+79675203495" }, "+7 (967) 520-34-95")
         )
       )
@@ -2149,10 +2064,9 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
         class: "select",
         "aria-label": "\u0421\u043E\u0440\u0442\u0438\u0440\u043E\u0432\u043A\u0430 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439",
         onChange: (e) => {
-          const url = new URL(location.href);
-          url.searchParams.set("sort", e.target.value);
-          history.replaceState(null, "", url);
-          void partView(main, { params, query: url.searchParams, signal });
+          const next = new URLSearchParams(query);
+          next.set("sort", e.target.value);
+          navigate(partUrl(params.brand, params.article) + "?" + next, { replace: true });
         }
       },
       SORTS2.map(([value, label]) => h("option", { value, selected: value === sort }, label))
@@ -2190,7 +2104,7 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
             }
           }) : null,
           data2.details?.description ? h("p", null, data2.details.description) : null,
-          fitBadge(details.fitsVehicle),
+          fitBadge(details.fitsVehicle, part),
           h(
             "dl",
             { class: "props" },
@@ -2206,10 +2120,10 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
           applicability(details.vehicles)
         ),
         h(
-          "div",
-          { class: "part-card__best" },
-          bestTile("\u0421\u0430\u043C\u044B\u0439 \u0434\u0435\u0448\u0451\u0432\u044B\u0439", best.cheapest),
-          bestTile("\u0421\u0430\u043C\u044B\u0439 \u0431\u044B\u0441\u0442\u0440\u044B\u0439", best.fastest)
+          "aside",
+          { class: "offer-brief", "aria-label": "\u0426\u0435\u043D\u0430 \u0438 \u0441\u0440\u043E\u043A \u043F\u043E\u0441\u0442\u0430\u0432\u043A\u0438" },
+          bestLine("\u041C\u0438\u043D\u0438\u043C\u0430\u043B\u044C\u043D\u0430\u044F \u0446\u0435\u043D\u0430", best.cheapest, part),
+          bestLine("\u0411\u043B\u0438\u0436\u0430\u0439\u0448\u0430\u044F \u043F\u043E\u0441\u0442\u0430\u0432\u043A\u0430", best.fastest, part, true)
         )
       ),
       h(
@@ -2232,10 +2146,11 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
       )
     );
   }
-  function fitBadge(fits) {
+  function fitBadge(fits, part) {
     const mine = vehicleStore.get();
     if (!mine) {
-      return h("button", { class: "fit fit--unknown", type: "button", onClick: () => openVehiclePicker() }, "\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u043C\u043E\u0441\u0442\u044C \u0434\u043B\u044F \u0441\u043F\u0435\u0446\u0442\u0435\u0445\u043D\u0438\u043A\u0438");
+      const query = new URLSearchParams({ brand: part.brand, article: part.article });
+      return h("a", { class: "fit fit--unknown", href: "/selection?" + query, "data-link": true }, "\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u044C \u0443 \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u0430");
     }
     return fits ? h("p", { class: "fit fit--yes" }, `\u2713 \u041F\u043E\u0434\u0445\u043E\u0434\u0438\u0442 \u0434\u043B\u044F ${mine.label}`) : h("p", { class: "fit fit--no" }, `\u041D\u0435\u0442 \u0432 \u0441\u043F\u0438\u0441\u043A\u0435 \u043F\u0440\u0438\u043C\u0435\u043D\u0438\u043C\u043E\u0441\u0442\u0438 \u0434\u043B\u044F ${mine.label} \u2014 \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0443 \u043C\u0435\u043D\u0435\u0434\u0436\u0435\u0440\u0430`);
   }
@@ -2251,14 +2166,24 @@ body:has(.parts-finder) .site-header__inner::after {content:none}
   function offersCount(n) {
     return `${n} ${plural(n, ["\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435", "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u044F", "\u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"])}`;
   }
-  function bestTile(title, offer) {
-    if (!offer) return h("div", { class: "best best--empty" }, h("span", { class: "best__title" }, title), "\u2014");
+  function bestLine(title, offer, part, deliveryFirst = false) {
+    const price = offer && money(offer.priceKop);
+    const date = offer && deliveryDate(offer.expectedDate);
+    const action = offer ? {
+      type: "button",
+      onClick: () => {
+        const row = document.getElementById(`offer-${offer.id}`);
+        row.focus({ preventScroll: true });
+        row.scrollIntoView({ block: "center" });
+      }
+    } : { href: "/selection?" + new URLSearchParams({ brand: part.brand, article: part.article }), "data-link": true };
     return h(
-      "div",
-      { class: "best" },
-      h("span", { class: "best__title" }, title),
-      h("span", { class: "best__price" }, money(offer.priceKop)),
-      h("span", { class: "best__date" }, `${deliveryLabel(offer.deliveryDays)} \xB7 ${deliveryDate(offer.expectedDate)}`)
+      offer ? "button" : "a",
+      { class: "offer-brief__item", ...action },
+      h("span", { class: "offer-brief__label" }, title),
+      h("strong", { class: offer ? "" : "offer-brief__empty" }, offer ? deliveryFirst ? date : price : deliveryFirst ? "\u0421\u0440\u043E\u043A \u043D\u0435\u0438\u0437\u0432\u0435\u0441\u0442\u0435\u043D" : "\u041D\u0435\u0442 \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0439"),
+      offer ? h("span", null, deliveryFirst ? price : `\u041F\u043E\u0441\u0442\u0430\u0432\u043A\u0430 \xB7 ${date}`) : null,
+      h("span", { class: "offer-brief__action" }, offer ? "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u0440\u0435\u0434\u043B\u043E\u0436\u0435\u043D\u0438\u0435" : deliveryFirst ? "\u0423\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u0441\u0440\u043E\u043A" : "\u0417\u0430\u043F\u0440\u043E\u0441\u0438\u0442\u044C \u0446\u0435\u043D\u0443")
     );
   }
   function offersTable(offers2, part) {
