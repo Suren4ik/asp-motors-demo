@@ -1,0 +1,16 @@
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#142f45;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+header,footer,.notice,.grid section{background:white}nav,main,footer>.grid{width:min(1120px,92%);margin:auto}
+nav,.logo,.notice,.actions{display:flex;align-items:center;gap:24px}nav{padding:18px 0;font-weight:600}.logo{gap:10px;margin-right:auto}.phone{margin-left:auto}
+a,button{color:#075d96;text-underline-offset:4px}nav a{text-decoration:none;color:inherit}a:hover,button:hover{color:#a44205}
+h1,h2{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(29px,4vw,52px);margin:42px 0 26px}h2{font-size:24px;margin:0 0 16px}
+.notice{border-top:3px solid #124e76;justify-content:space-between}.notice,.grid section{padding:clamp(18px,3vw,34px);border-radius:6px}
+.actions{flex-direction:column;gap:10px;white-space:nowrap;font-weight:600}
+.cta{display:inline-block;background:#ad4706;color:white;padding:12px 22px;border-radius:5px;text-decoration:none;font-weight:600}.cta:hover{color:white;background:#873805}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin:24px 0 40px}
+textarea{display:block;width:100%;font:inherit;border:1px solid #a8bbc9;border-radius:5px;padding:12px;resize:vertical;margin-top:7px}
+button{border:none;font:inherit;background:none;cursor:pointer;padding:12px}
+details{border-bottom:1px solid #d4dfe8;color:#465f72;padding-bottom:12px}summary{cursor:pointer;list-style:none;font-weight:600;color:#183951;padding:12px 0 2px}
+summary::-webkit-details-marker{display:none}summary:after{content:"";float:right;width:8px;height:8px;border:solid #416581;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:6px}details[open] summary:after{transform:rotate(225deg)}
+footer{margin-top:48px;padding:32px 0}p{color:#445e74}
+@media(max-width:800px){nav{flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:14px}.phone{order:-1}.logo{order:-2}.grid{grid-template-columns:1fr}.notice{flex-direction:column;align-items:start}.actions{align-items:start}h2{font-size:21px}}
+@media(max-width:620px){nav:before{content:"";width:100%;height:0}nav{column-gap:6px}.logo img{max-width:48px}.phone{margin:0}}
