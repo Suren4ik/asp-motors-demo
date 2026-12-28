@@ -1,37 +1,70 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Запчасти для спецтехники и грузовых автомобилей — АСП</title>
-<link rel="icon" href="asp-favicon.png"><link rel="stylesheet" href="site.css">
-<header><nav><a class="logo" href="./"><img width="52" src="asp-gears.webp" alt=""><img width="70" src="asp-lettering.webp" alt="АСП"></a>
-<a href="#catalog">Каталог</a><a href="#selection">Подбор запчастей</a><a href="#contacts">Контакты</a>
-<a class="phone" href="tel:+79675203495">+7 (967) 520-34-95</a></nav></header>
-<main><section id="catalog"><h1>Запчасти для спецтехники<br> и грузовых автомобилей</h1>
-<div class="notice"><div><h2>Каталог временно недоступен</h2>
-Подберём деталь по артикулу или модели техники, уточним цену и срок поставки.</div>
-<div class="actions"><a class="cta" href="#selection">Составить заявку</a><a href="tel:+79675203495">+7 (967) 520-34-95</a></div></div></section>
-<div class="grid"><section id="selection"><h2>Заявка на подбор</h2>
-<label for="request">Какая деталь нужна?</label>
-<textarea id="request" maxlength="700" rows="5" placeholder="Укажите артикул или название, модель техники, количество и город доставки"></textarea>
-<p>Откроется черновик письма. При необходимости приложите фото детали и отправьте письмо из своей почты.</p>
-<a class="cta" id="draft" href="mailto:office@asp-motors.ru">Открыть письмо</a>
-<button id="copy">Скопировать текст</button><div role="status"></div>
-<p>Адрес для заявок<br><a href="mailto:office@asp-motors.ru">office@asp-motors.ru</a></p></section>
-<section><h2>Что указать для подбора</h2><details><summary>Cummins</summary>Укажите модель двигателя и его серийный номер (ESN). Если на табличке указан код CPL, сообщите и его.</details><details><summary>Caterpillar</summary>Для подбора деталей двигателя сообщите его серийный номер. Для других узлов укажите модель и PIN машины.</details><details><summary>Deutz</summary>Перепишите с таблички обозначение двигателя целиком, включая буквенный индекс, и заводской номер.</details><details><summary>Volvo</summary>Уточните тип техники Volvo, модель и номер машины. Для деталей двигателя понадобится маркировка самого двигателя.</details><details><summary>Doosan</summary>Укажите модель экскаватора или погрузчика и серийный номер машины. Если двигатель меняли, сверьте номер на установленном агрегате.</details><details><summary>Hyundai</summary>Для подбора запчастей к спецтехнике Hyundai сообщите тип машины, полное обозначение модели и серийный номер с таблички.</details></section></div>
-<section><h2>Вопросы о заказе</h2><details><summary>Как проверить совместимость?</summary>Сверьте маркировку детали и номер двигателя. Если номер детали не читается, подготовьте фотографию заводской таблички и позвоните специалисту.</details><details><summary>Как уточнить оплату и доставку?</summary>Назовите артикул, количество и город получения. До оплаты согласуйте с отделом запчастей стоимость, способ оплаты и срок поставки.</details><details><summary>Как узнать условия гарантии?</summary>Уточните у специалиста гарантийный срок для выбранной детали и какие документы об установке нужно сохранить.</details></section></main>
-<footer id="contacts"><div class="grid"><div><h2>ООО «АСП»</h2>Запчасти для дизельных двигателей и спецтехники
-<p><a href="tel:+79675203495">+7 (967) 520-34-95</a><br><a href="mailto:office@asp-motors.ru">office@asp-motors.ru</a></p></div>
-<div><strong>Юридический адрес</strong><p>196006, Санкт-Петербург, ул. Парковая, д. 3, литера А, помещ. 2-Н</p>ИНН 7838053243</div></div></footer>
-<script>
-const field=document.querySelector('#request'),draft=document.querySelector('#draft'),statusBox=document.querySelector('[role=status]');
-function update(){
- statusBox.textContent='';
- draft.href='mailto:office@asp-motors.ru?subject='+encodeURIComponent('Подбор запчастей')+'&body='+encodeURIComponent('Здравствуйте! Прошу уточнить цену и срок поставки.\n'+field.value);
-}
-field.oninput=update;
-update();
-document.querySelector('#copy').onclick=async()=>{
- if(!field.value.trim()){field.focus();statusBox.textContent='Опишите нужную деталь.';return}
- try{await navigator.clipboard.writeText(field.value);statusBox.textContent='Текст скопирован. Вставьте его в письмо.'}
- catch{field.select();statusBox.textContent='Выделенный текст можно скопировать вручную.'}
-}
-</script></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запчасти для спецтехники и грузовых автомобилей — АСП</title>
+  <meta name="description" content="Подбор по артикулу и модели техники. Оригинальные детали и аналоги в Санкт-Петербурге.">
+  <link rel="icon" href="/asp-favicon.png" type="image/png">
+  <link rel="stylesheet" href="/app.css"><link rel="stylesheet" href="/site.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+  <div class="utility-bar"><div class="container utility-bar__inner"><span>Санкт-Петербург</span><span>Комплектующие для дизельных двигателей</span><a href="tel:+79675203495">+7 (967) 520-34-95</a></div></div><header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="/" data-link aria-label="ASP Motors — на главную">
+        <img class="brand-gears" src="/asp-gears.webp" alt="" width="52" height="47">
+        <img class="brand-name" src="/asp-lettering.webp" alt="АСП" width="69" height="32">
+      </a><a class="header-contact" href="mailto:office@asp-motors.ru">office@asp-motors.ru</a>
+    </div>
+    <nav class="subnav" aria-label="Разделы сайта">
+      <div class="container subnav__inner">
+        <a class="subnav__link" href="/catalog" data-link>Каталог</a><a class="subnav__link" href="/selection" data-link>Подбор запчастей</a><a class="subnav__link" href="/contacts" data-link>Контакты</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container main" tabindex="-1">
+    <noscript><p class="notice">Для работы сайта включите JavaScript.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" data-link aria-label="АСП Моторс — на главную">
+            <img class="footer-logo" src="/asp-logo.webp" alt="АСП. Детали, которым можно доверять" width="160" height="116">
+          </a>
+          <p>Комплектующие для дизельных двигателей</p>
+        </div>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <strong>Покупателям</strong>
+          <a href="/catalog" data-link>Каталог запчастей</a>
+          <a href="/selection" data-link>Подбор запчастей</a>
+          <a href="/contacts" data-link>О компании и контакты</a>
+        </nav>
+        <div class="footer-contact">
+          <strong>Отдел запчастей</strong>
+          <a class="footer-phone" href="tel:+79675203495">+7 (967) 520-34-95</a>
+          <p>Санкт-Петербург</p>
+          <a href="mailto:office@asp-motors.ru">office@asp-motors.ru</a>
+        </div>
+        <div class="footer-address">
+          <strong>Юридический адрес</strong>
+          <p>196006, Санкт-Петербург, ул. Парковая, д. 3, литера А, помещ. 2-Н</p>
+        </div>
+      </div>
+      <div class="site-footer__meta">Совместимость с техникой необходимо подтвердить при подборе.</div>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
+
+
+
+
+
+
