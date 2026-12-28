@@ -879,7 +879,6 @@ details[open] > summary::after {transform:translateY(-50%) rotate(180deg)}
 .request-draft textarea[hidden] {display:none}
 .draft-fields input::placeholder,.search__input::placeholder {color:#576e80;opacity:1}
 .draft-fields input:focus,.request-draft textarea:focus {outline:2px solid var(--brand);outline-offset:-2px}
-.request-draft .btn {color:var(--brand);border-color:#8da8ba}
 .brand-nav,.next-steps,.recent-heading {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
 .brand-nav {gap:12px 24px;margin-top:26px}
 .brand-nav a:first-child {font-weight:650}
@@ -1021,6 +1020,88 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
  .skeleton-row {animation:load-row 1s ease-in-out infinite alternate}
  @keyframes load-row {from{opacity:.5}to{opacity:1}}
 }
+
+/* Подбор и вложения */
+.request-draft h3,.inquiry-form h3 {font-size:18px;line-height:1.35;margin:0 0 16px}
+.request-draft .inquiry-form {padding-top:22px}
+.draft-tip {border-top:1px solid var(--line);margin-top:26px;padding-top:20px;font-size:15px}
+.photo-upload {min-width:0;font-size:15px}
+.photo-upload .optional {display:inline-block;font-size:13px;color:#536b7d;margin-left:10px}
+.photo-upload p {margin:5px 0 12px}
+.plate-row {display:flex;gap:16px;align-items:center;background:#f3f6f8;padding:16px;border-radius:6px}
+.plate-row>div {min-width:0}
+.plate-row img {width:min(32%,112px);height:90px;object-fit:contain}
+.plate-actions,.sheet-actions,.sheet-heading {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.plate-row small,.file-info:not(:empty) {display:block;color:#435d70;font-size:13px;overflow-wrap:anywhere}
+.plate-row small {margin-top:8px}
+.file-info:not(:empty) {margin-bottom:8px}
+.photo-upload [hidden],.brand-facets [hidden],.scroll-up[hidden],.zoom-photo[hidden] {display:none!important}
+.plate-actions .btn {border-color:#99b0be;color:var(--brand);min-height:42px}
+.request-draft .btn--primary,.invoice-box .btn--primary {min-height:46px}
+.copy-request {border-top:1px solid var(--line);font-size:14px}
+.copy-request summary {padding:14px 26px 14px 0;color:#35536a}
+.zoom-photo {background:transparent;border:0;padding:0;max-width:100%;cursor:zoom-in}
+.photo-dialog,.filter-sheet {border:0;color:var(--ink);border-radius:8px;padding:20px;margin:auto}
+.photo-dialog img {display:block;max-width:85vw;max-height:75dvh;object-fit:contain;margin-top:12px}
+.photo-dialog::backdrop,.filter-sheet::backdrop {background:rgb(15 35 50 / 55%)}
+body:has(dialog[open]) {overflow:hidden}
+
+/* Навигация в каталоге */
+.layout-switch {display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:white}
+.layout-switch button {display:grid;place-items:center;color:#475f70;background:transparent;width:44px;height:42px;cursor:pointer;border:0}
+.layout-switch button[aria-pressed=true] {background:#16394f;color:white}
+.layout-switch button:focus-visible {outline-offset:-3px}
+.layout-switch button::before {content:'';display:block;width:18px;height:2px;box-shadow:0 -6px,0 6px;background:currentColor}
+.layout-switch button[value=tiles]::before {width:7px;height:7px;box-shadow:10px 0,0 10px,10px 10px;transform:translate(-5px,-5px)}
+.filter-toggle {width:100%;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink);padding:12px 16px;min-height:46px;margin-bottom:14px;cursor:pointer;font-weight:600}
+.filter-toggle::after,.scroll-up::after {content:'';width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.filter-sheet {margin:auto auto 0;max-width:100%;width:min(100%,620px);border-radius:14px 14px 0 0;max-height:85dvh;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.filter-sheet[open] {display:flex;flex-direction:column;gap:12px}
+.filter-sheet .brand-search {width:100%;font-size:16px;margin:0}
+.filter-sheet .brand-facets {overflow:auto;overscroll-behavior:contain;margin:0;min-height:0}
+.sheet-actions,.sheet-heading {justify-content:space-between}
+.sheet-actions {border-top:1px solid var(--line);padding-top:12px}
+.sheet-actions .btn {min-height:44px}
+.main .chip--link {border-radius:5px;background:#e8eff3;border-color:transparent;color:#164567}
+.scroll-up {position:fixed;right:18px;bottom:20px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #bccdda;background:white;color:#16394f;box-shadow:0 3px 12px #122f421c;border-radius:50%;cursor:pointer;z-index:12}
+.scroll-up::after {transform:translateY(2px) rotate(-45deg)}
+@media(max-width:900px){
+ .draft-tip {margin:12px 0 0;padding-top:12px}
+ .draft-tip p,.request-draft p {font-size:14px;margin-top:5px}
+ .request-draft h3,.inquiry-form h3 {margin-bottom:12px}
+ .main .brand-facets .chip {min-height:44px}
+}
+@media(max-width:700px){
+ .breadcrumbs:has(a) {font-size:0;line-height:0;display:block;margin-bottom:10px}
+ .breadcrumbs a:not(:last-of-type) {display:none}
+ .breadcrumbs a:last-of-type {display:inline-flex;align-items:center;gap:10px;min-height:40px;font-size:14px;line-height:1.4;text-decoration:none}
+ .breadcrumbs a:last-of-type::before {content:'';width:8px;height:8px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(45deg);margin-left:3px}
+ .inquiry-form .draft-fields,.request-draft .draft-fields {gap:12px}
+ .draft-tip {display:none}
+ .plate-row {flex-wrap:wrap;gap:10px;padding:12px}
+ .plate-row img {width:100%;height:148px}
+ .plate-row>div {width:100%}
+ .photo-upload .optional {margin:4px 0;display:block}
+ .main .request-draft .plate-row .btn {width:auto}
+ .plate-actions {gap:8px}
+ .request-draft .checkbox {line-height:1.45}
+ .main .inquiry-form .btn--primary {width:100%}
+ .main .list-toolbar {gap:10px}
+ .layout-switch {margin-left:auto}
+ .main .list-toolbar .sort {font-size:0;gap:0}
+ .main .list-toolbar .select {font-size:14px}
+ .scroll-up {bottom:12px;right:10px}
+}
+@media(max-width:360px){
+ .search__input {font-size:14px}
+ .main .parts-finder .search__button {padding-inline:10px}
+}
+.main .chip--active:is(:hover,:focus-visible) {background:#16394f;color:#fff;border-color:#16394f}
+.main .photo-upload .plate-row {min-width:0}
+@media(max-width:700px){
+ .main .parts-finder .search__input {padding-inline:10px}
+ .main .part-card .part-extra .fit {white-space:normal}
+}
 </style></head>
 <body>
   <a class="skip-link" href="#main">К содержимому</a>
@@ -1033,7 +1114,7 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
       <form class="search" id="header-search" role="search" autocomplete="off">
         <label class="visually-hidden" for="header-search-input">Артикул или название детали</label>
         <input class="search__input" id="header-search-input" name="article" type="search"
-               placeholder="Артикул или название детали" maxlength="60"
+               placeholder="Артикул или название" maxlength="60"
                aria-autocomplete="list" aria-controls="header-suggest" aria-expanded="false">
         <button class="search__button" type="submit">Найти</button>
         <ul class="suggest" id="header-suggest" role="listbox" hidden></ul>
@@ -1303,8 +1384,8 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
     if (!box) return;
     const el = h("div", { class: `toast toast--${kind}` }, text);
     box.appendChild(el);
-    setTimeout(() => el.classList.add("toast--hide"), 3200);
-    setTimeout(() => el.remove(), 3700);
+    setTimeout(() => el.classList.add("toast--hide"), kind === "success" ? 1750 : 3200);
+    setTimeout(() => el.remove(), kind === "success" ? 2250 : 3700);
   }
   function showError(error) {
     toast(error instanceof ApiError ? error.message : "\u0427\u0442\u043E-\u0442\u043E \u043F\u043E\u0448\u043B\u043E \u043D\u0435 \u0442\u0430\u043A. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437.", "error");
@@ -1657,65 +1738,36 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
         )
       )
     );
-    const facets = data2.brands.length > 1 || state2.brands.length ? h(
-      "div",
-      { class: "filters brand-facets", role: "group", "aria-label": "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044C" },
-      data2.brands.map((b) => {
-        const active = state2.brands.includes(b.slug);
-        return h(
-          "button",
-          {
-            class: `chip${active ? " chip--active" : ""}`,
-            type: "button",
-            "aria-pressed": String(active),
-            onClick: () => change({
-              brands: active ? state2.brands.filter((s) => s !== b.slug) : [...state2.brands, b.slug]
-            })
-          },
-          `${b.name} \xB7 ${b.count}`
-        );
-      }),
-      state2.brands.length ? h("button", { class: "link-btn", type: "button", onClick: () => change({ brands: [] }) }, "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C") : null
-    ) : null;
-    const panel = facets && h(
-      "details",
-      { class: "brand-panel", open: matchMedia("(min-width: 901px)").matches },
-      h("summary", null, "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438" + (state2.brands.length ? " \xB7 " + state2.brands.length : "")),
-      h("input", {
-        type: "search",
-        class: "brand-search",
-        placeholder: "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044F",
-        "aria-label": "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044F",
-        onInput: (e) => {
-          const q = e.target.value.trim().toLowerCase();
-          for (const chip of facets.querySelectorAll(".chip"))
-            chip.hidden = !chip.textContent.toLowerCase().includes(q);
-          empty.hidden = !!facets.querySelector(".chip:not([hidden])");
-        }
-      }),
-      facets
-    );
-    const empty = h("p", { hidden: true, role: "status" }, "\u0422\u0430\u043A\u043E\u0439 \u043C\u0430\u0440\u043A\u0438 \u0432 \u044D\u0442\u043E\u043C \u0440\u0430\u0437\u0434\u0435\u043B\u0435 \u043D\u0435\u0442.");
-    if (panel) panel.append(empty);
+    const panel = data2.brands.length > 1 || state2.brands.length ? brandPanel(data2.brands, state2.brands, change) : null;
     const grid = h("div", { class: "part-grid" }, data2.items.map(partTile));
-    const layout = h("button", {
-      type: "button",
-      class: "link-btn",
-      onClick: () => {
-        applyLayout(!grid.classList.contains("tiles"));
-        try {
-          sessionStorage.setItem("asp.layout", grid.classList.contains("tiles") ? "tiles" : "list");
-        } catch {
-        }
-      }
-    });
-    function applyLayout(tiles) {
-      grid.classList.toggle("tiles", tiles);
-      layout.textContent = tiles ? "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0441\u043F\u0438\u0441\u043A\u043E\u043C" : "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u043B\u0438\u0442\u043A\u043E\u0439";
+    const layout = h("div", { class: "layout-switch", role: "group", "aria-label": "\u0412\u0438\u0434 \u043A\u0430\u0442\u0430\u043B\u043E\u0433\u0430" });
+    function applyLayout(mode) {
+      grid.classList.toggle("tiles", mode === "tiles");
+      for (const button of layout.children) button.setAttribute("aria-pressed", String(button.value === mode));
     }
-    applyLayout(false);
+    for (const [mode, label] of [
+      ["list", "\u0421\u043F\u0438\u0441\u043E\u043A"],
+      ["tiles", "\u041F\u043B\u0438\u0442\u043A\u0430"]
+    ]) {
+      layout.append(
+        h("button", {
+          type: "button",
+          value: mode,
+          title: label,
+          "aria-label": label,
+          onClick: () => {
+            applyLayout(mode);
+            try {
+              sessionStorage.setItem("asp.layout", mode);
+            } catch {
+            }
+          }
+        })
+      );
+    }
+    applyLayout("list");
     try {
-      applyLayout(sessionStorage.getItem("asp.layout") === "tiles");
+      applyLayout(sessionStorage.getItem("asp.layout") === "tiles" ? "tiles" : "list");
     } catch {
     }
     if (data2.items.length) toolbar.append(layout);
@@ -1847,6 +1899,116 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
       )
     );
   }
+  function brandPanel(brands2, selected, change) {
+    const label = "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438" + (selected.length ? " \xB7 " + selected.length : "");
+    const chips = h("div", { class: "brand-facets filters" });
+    const empty = h("p", { hidden: true, role: "status" }, "\u0422\u0430\u043A\u043E\u0439 \u043C\u0430\u0440\u043A\u0438 \u0432 \u0440\u0430\u0437\u0434\u0435\u043B\u0435 \u043D\u0435\u0442.");
+    const search = h("input", {
+      type: "search",
+      class: "brand-search",
+      placeholder: "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044F",
+      "aria-label": "\u041D\u0430\u0439\u0442\u0438 \u043F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u044F",
+      onInput: filter
+    });
+    function filter() {
+      for (const chip of chips.children)
+        chip.hidden = !chip.textContent.toLowerCase().includes(search.value.trim().toLowerCase());
+      empty.hidden = !!chips.querySelector("button:not([hidden])");
+    }
+    let draft = new Set(selected);
+    const mobile = matchMedia("(max-width:900px)").matches;
+    function refresh() {
+      for (const chip of chips.children) {
+        chip.classList.toggle("chip--active", draft.has(chip.value));
+        chip.setAttribute("aria-pressed", String(draft.has(chip.value)));
+      }
+    }
+    for (const b of brands2)
+      chips.append(
+        h(
+          "button",
+          {
+            type: "button",
+            class: "chip",
+            value: b.slug,
+            onClick: () => {
+              if (draft.has(b.slug)) draft.delete(b.slug);
+              else draft.add(b.slug);
+              refresh();
+              if (!mobile) change({ brands: [...draft] });
+            }
+          },
+          b.name + " \xB7 " + b.count
+        )
+      );
+    refresh();
+    if (!mobile)
+      return h("details", { class: "brand-panel", open: true }, h("summary", null, label), search, chips, empty);
+    const dialog = h(
+      "dialog",
+      { class: "filter-sheet", "aria-label": "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438" },
+      h(
+        "div",
+        { class: "sheet-heading" },
+        h("strong", null, "\u041F\u0440\u043E\u0438\u0437\u0432\u043E\u0434\u0438\u0442\u0435\u043B\u0438"),
+        h("button", { class: "link-btn", type: "button", onClick: () => dialog.close() }, "\u0417\u0430\u043A\u0440\u044B\u0442\u044C")
+      ),
+      search,
+      chips,
+      empty,
+      h(
+        "div",
+        { class: "sheet-actions" },
+        h(
+          "button",
+          {
+            class: "link-btn",
+            type: "button",
+            onClick: () => {
+              draft.clear();
+              search.value = "";
+              filter();
+              refresh();
+            }
+          },
+          "\u0421\u0431\u0440\u043E\u0441\u0438\u0442\u044C"
+        ),
+        h(
+          "button",
+          {
+            class: "btn btn--primary",
+            type: "button",
+            onClick: () => {
+              dialog.close();
+              change({ brands: [...draft] });
+            }
+          },
+          "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C"
+        )
+      )
+    );
+    return h(
+      "div",
+      null,
+      h(
+        "button",
+        {
+          class: "filter-toggle",
+          type: "button",
+          "aria-haspopup": "dialog",
+          onClick: () => {
+            draft = new Set(selected);
+            refresh();
+            search.value = "";
+            filter();
+            dialog.showModal();
+          }
+        },
+        label
+      ),
+      dialog
+    );
+  }
 
   // public/js/views/catalog.js
   async function catalogIndexView(main, { signal }) {
@@ -1951,8 +2113,95 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
     }
     throw Error("\u0424\u043E\u0442\u043E \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0431\u043E\u043B\u044C\u0448\u043E\u0435. \u041E\u0431\u0440\u0435\u0436\u044C\u0442\u0435 \u0435\u0433\u043E \u0434\u043E \u0433\u0440\u0430\u043D\u0438\u0446 \u0442\u0430\u0431\u043B\u0438\u0447\u043A\u0438.");
   }
+  var contacts = /* @__PURE__ */ new Map();
+  function platePicker() {
+    const photo = h("input", { type: "file", hidden: true, accept: "image/jpeg,image/png,image/webp" });
+    const preview = h("img", { alt: "\u041F\u0440\u0435\u0434\u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440 \u0444\u043E\u0442\u043E \u0437\u0430\u0432\u043E\u0434\u0441\u043A\u043E\u0439 \u0442\u0430\u0431\u043B\u0438\u0447\u043A\u0438", hidden: true });
+    const info = h("span", { role: "status", class: "file-info" });
+    const choose = h(
+      "button",
+      { type: "button", class: "btn btn--ghost", onClick: () => photo.click() },
+      "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0444\u043E\u0442\u043E"
+    );
+    let jpeg;
+    let version = 0;
+    const remove = h(
+      "button",
+      {
+        type: "button",
+        class: "link-btn",
+        hidden: true,
+        onClick: () => {
+          reset();
+          choose.focus();
+        }
+      },
+      "\u0423\u0434\u0430\u043B\u0438\u0442\u044C \u0444\u043E\u0442\u043E"
+    );
+    function reset() {
+      version++;
+      jpeg = void 0;
+      photo.value = "";
+      preview.hidden = remove.hidden = true;
+      preview.removeAttribute("src");
+      info.textContent = "";
+      choose.textContent = "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0444\u043E\u0442\u043E";
+      choose.disabled = false;
+    }
+    photo.addEventListener("change", async () => {
+      const file = photo.files[0];
+      if (!file) return;
+      reset();
+      const current3 = version;
+      choose.disabled = true;
+      info.textContent = "\u041F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0430 \u0441\u043D\u0438\u043C\u043A\u0430\u2026";
+      try {
+        const data2 = await photoData(file);
+        if (current3 !== version) return;
+        jpeg = data2;
+        preview.src = "data:image/jpeg;base64," + jpeg;
+        preview.hidden = remove.hidden = false;
+        info.textContent = file.name;
+        choose.textContent = "\u0417\u0430\u043C\u0435\u043D\u0438\u0442\u044C \u0444\u043E\u0442\u043E";
+      } catch (error) {
+        if (current3 === version) info.textContent = error.message;
+      } finally {
+        if (current3 === version) choose.disabled = false;
+      }
+    });
+    const element = h(
+      "div",
+      { class: "photo-upload" },
+      h("strong", null, "\u0424\u043E\u0442\u043E \u0437\u0430\u0432\u043E\u0434\u0441\u043A\u043E\u0439 \u0442\u0430\u0431\u043B\u0438\u0447\u043A\u0438"),
+      h("span", { class: "optional" }, "\u041D\u0435\u043E\u0431\u044F\u0437\u0430\u0442\u0435\u043B\u044C\u043D\u043E"),
+      h("p", null, "\u0421\u0444\u043E\u0442\u043E\u0433\u0440\u0430\u0444\u0438\u0440\u0443\u0439\u0442\u0435 \u0448\u0438\u043B\u044C\u0434\u0438\u043A \u043D\u0430 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u0435 \u0438\u043B\u0438 \u043C\u0430\u0448\u0438\u043D\u0435 \u0442\u0430\u043A, \u0447\u0442\u043E\u0431\u044B \u0431\u044B\u043B\u0438 \u0432\u0438\u0434\u043D\u044B \u043C\u043E\u0434\u0435\u043B\u044C \u0438 \u0441\u0435\u0440\u0438\u0439\u043D\u044B\u0439 \u043D\u043E\u043C\u0435\u0440."),
+      h(
+        "div",
+        { class: "plate-row" },
+        photo,
+        preview,
+        h(
+          "div",
+          null,
+          info,
+          h("div", { class: "plate-actions" }, choose, remove),
+          h("small", null, "JPG, PNG \u0438\u043B\u0438 WebP \u0434\u043E 8 \u041C\u0411")
+        )
+      )
+    );
+    return {
+      element,
+      reset,
+      get data() {
+        return jpeg;
+      },
+      get busy() {
+        return choose.disabled;
+      }
+    };
+  }
   function inquiryForm(getMessage, clear = () => {
-  }) {
+  }, key = "invoice") {
     const invoice = !getMessage;
     const name = h("input", {
       autocomplete: "name",
@@ -1974,7 +2223,13 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
       required: true,
       placeholder: "10 \u0438\u043B\u0438 12 \u0446\u0438\u0444\u0440"
     });
-    const photo = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp" });
+    const picker = invoice ? null : platePicker();
+    const saved = contacts.get(key);
+    if (saved) {
+      name.value = saved.name;
+      phone.value = saved.phone;
+      inn.value = saved.inn;
+    }
     const consent = h("input", { type: "checkbox", required: true });
     const status = h("p", { role: "status" });
     const submit = h(
@@ -1984,13 +2239,20 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
     );
     const form2 = h(
       "form",
-      { class: "inquiry-form" },
+      {
+        class: "inquiry-form",
+        onInput: () => {
+          contacts.set(key, { name: name.value, phone: phone.value, inn: inn.value });
+          status.textContent = "";
+        }
+      },
+      h("h3", null, "\u041A\u043E\u043D\u0442\u0430\u043A\u0442\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435"),
       h(
         "div",
         { class: "draft-fields" },
         h("label", null, "\u0418\u043C\u044F *", name),
         h("label", null, "\u0422\u0435\u043B\u0435\u0444\u043E\u043D *", phone),
-        invoice ? h("label", null, "\u0418\u041D\u041D \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0446\u0438\u0438 \u0438\u043B\u0438 \u0418\u041F *", inn) : h("label", { class: "photo-upload" }, "\u0424\u043E\u0442\u043E \u0442\u0430\u0431\u043B\u0438\u0447\u043A\u0438 \xB7 \u0434\u043E 8 \u041C\u0411", photo)
+        invoice ? h("label", null, "\u0418\u041D\u041D \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0446\u0438\u0438 \u0438\u043B\u0438 \u0418\u041F *", inn) : picker.element
       ),
       invoice ? h(
         "p",
@@ -2003,13 +2265,17 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
         consent,
         "\u0421\u043E\u0433\u043B\u0430\u0441\u0435\u043D \u043D\u0430 \u043E\u0431\u0440\u0430\u0431\u043E\u0442\u043A\u0443 \u043C\u043E\u0438\u0445 \u0434\u0430\u043D\u043D\u044B\u0445 \u041E\u041E\u041E \xAB\u0410\u0421\u041F\xBB \u0434\u043B\u044F \u043E\u0442\u0432\u0435\u0442\u0430 \u043D\u0430 \u0437\u0430\u044F\u0432\u043A\u0443 \u0438 \u043E\u0431\u0440\u0430\u0442\u043D\u043E\u0433\u043E \u0437\u0432\u043E\u043D\u043A\u0430."
       ),
-      !api.inquire ? h("p", { class: "demo-note" }, "\u0414\u0435\u043C\u043E. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0432\u044B\u043C\u044B\u0448\u043B\u0435\u043D\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435. \u041E\u0442\u043F\u0440\u0430\u0432\u043A\u0430 \u043E\u0442\u043A\u043B\u044E\u0447\u0435\u043D\u0430.") : null,
+      !api.inquire ? h("p", { class: "demo-note" }, "\u0414\u0435\u043C\u043E \xB7 \u0414\u0430\u043D\u043D\u044B\u0435 \u043D\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044E\u0442\u0441\u044F. \u0418\u0441\u043F\u043E\u043B\u044C\u0437\u0443\u0439\u0442\u0435 \u0432\u044B\u043C\u044B\u0448\u043B\u0435\u043D\u043D\u044B\u0435 \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u044B.") : null,
       submit,
       status
     );
     form2.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (submit.disabled) return;
+      if (picker?.busy) {
+        status.textContent = "\u0414\u043E\u0436\u0434\u0438\u0442\u0435\u0441\u044C \u043F\u043E\u0434\u0433\u043E\u0442\u043E\u0432\u043A\u0438 \u0444\u043E\u0442\u043E.";
+        return;
+      }
       const message = getMessage?.();
       if (!invoice && !message) {
         status.textContent = "\u0417\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u0435 \u0434\u0430\u043D\u043D\u044B\u0435 \u0442\u0435\u0445\u043D\u0438\u043A\u0438 \u0438\u043B\u0438 \u0443\u043A\u0430\u0436\u0438\u0442\u0435 \u043D\u0443\u0436\u043D\u0443\u044E \u0434\u0435\u0442\u0430\u043B\u044C.";
@@ -2022,7 +2288,7 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
       submit.disabled = true;
       status.textContent = "\u041F\u0440\u043E\u0432\u0435\u0440\u044F\u0435\u043C \u0434\u0430\u043D\u043D\u044B\u0435\u2026";
       try {
-        const fields = invoice ? { kind: "invoice", inn: inn.value } : { kind: "selection", message, photo: await photoData(photo.files[0]) };
+        const fields = invoice ? { kind: "invoice", inn: inn.value } : { kind: "selection", message, photo: picker.data };
         if (!api.inquire) {
           status.textContent = "\u0424\u043E\u0440\u043C\u0430 \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0430. \u0412 \u0434\u0435\u043C\u043E\u0432\u0435\u0440\u0441\u0438\u0438 \u0437\u0430\u044F\u0432\u043A\u0430 \u043D\u0435 \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u0435\u0442\u0441\u044F.";
           return;
@@ -2033,6 +2299,8 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
           phone: phone.value.trim(),
           consent: consent.checked
         });
+        contacts.delete(key);
+        picker?.reset();
         clear();
         form2.reset();
         form2.replaceChildren(
@@ -2135,7 +2403,7 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
       questions.map(([q, a]) => h("details", null, h("summary", null, q), h("p", null, a)))
     );
   }
-  function requestDraft(machine = "", reference = "") {
+  function requestDraft(machine = "", reference = "", purpose = "\u0417\u0430\u043F\u0440\u043E\u0441 \u043D\u0430 \u043F\u043E\u0434\u0431\u043E\u0440") {
     const engineBrand = ["Cummins", "Deutz"].includes(machine);
     const fields = [
       ["\u0422\u0435\u0445\u043D\u0438\u043A\u0430", "\u041C\u0430\u0440\u043A\u0430 \u0438 \u043C\u043E\u0434\u0435\u043B\u044C \u043C\u0430\u0448\u0438\u043D\u044B", engineBrand ? "" : machine],
@@ -2155,7 +2423,10 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
         });
     } catch {
     }
-    const message = () => fields.filter((f) => f.input.value.trim()).map((f) => f.label + ": " + f.input.value.trim()).join("\n");
+    const message = () => {
+      const details = fields.filter((f) => f.input.value.trim()).map((f) => f.label + ": " + f.input.value.trim()).join("\n");
+      return details ? purpose + "\n" + details : "";
+    };
     const status = h("p", { role: "status", class: "draft-status" });
     const fallback2 = h("textarea", { readOnly: true, hidden: true, rows: 5, "aria-label": "\u0422\u0435\u043A\u0441\u0442 \u0437\u0430\u043F\u0440\u043E\u0441\u0430" });
     async function copy() {
@@ -2165,9 +2436,7 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
         fields[0].input.focus();
         return;
       }
-      const text = ["\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! \u041F\u043E\u043C\u043E\u0433\u0438\u0442\u0435 \u043F\u043E\u0434\u043E\u0431\u0440\u0430\u0442\u044C \u0437\u0430\u043F\u0447\u0430\u0441\u0442\u044C.", ...lines, "\u041F\u043E\u0434\u0441\u043A\u0430\u0436\u0438\u0442\u0435 \u0446\u0435\u043D\u0443 \u0438 \u0441\u0440\u043E\u043A \u043F\u043E\u0441\u0442\u0430\u0432\u043A\u0438."].join(
-        "\n"
-      );
+      const text = ["\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439\u0442\u0435! " + purpose, ...lines].join("\n");
       try {
         await navigator.clipboard.writeText(text);
         status.textContent = "\u0417\u0430\u043F\u0440\u043E\u0441 \u0441\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u043D. \u0412\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0435\u0433\u043E \u0432 \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0443 \u0441\u043E \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442\u043E\u043C.";
@@ -2194,28 +2463,44 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
       h(
         "div",
         null,
-        h("h2", null, "\u0417\u0430\u043F\u0440\u043E\u0441 \u043D\u0430 \u043F\u043E\u0434\u0431\u043E\u0440"),
+        h("h2", null, purpose),
+        h("p", null, "\u0417\u0430\u043F\u043E\u043B\u043D\u0438\u0442\u0435 \u0442\u043E, \u0447\u0442\u043E \u0437\u043D\u0430\u0435\u0442\u0435 \u043E \u043C\u0430\u0448\u0438\u043D\u0435 \u0438 \u0434\u0435\u0442\u0430\u043B\u0438. \u0418\u043C\u044F \u0438 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u043D\u0443\u0436\u043D\u044B \u0434\u043B\u044F \u043E\u0431\u0440\u0430\u0442\u043D\u043E\u0433\u043E \u0437\u0432\u043E\u043D\u043A\u0430."),
         h(
-          "p",
-          null,
-          "\u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u0438\u0437\u0432\u0435\u0441\u0442\u043D\u044B\u0435 \u0434\u0430\u043D\u043D\u044B\u0435. \u041E\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0442\u0435\u043B\u0435\u0444\u043E\u043D \u0434\u043B\u044F \u043E\u0431\u0440\u0430\u0442\u043D\u043E\u0433\u043E \u0437\u0432\u043E\u043D\u043A\u0430 \u0438\u043B\u0438 \u0441\u043A\u043E\u043F\u0438\u0440\u0443\u0439\u0442\u0435 \u0442\u0435\u043A\u0441\u0442 \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0438."
+          "aside",
+          { class: "draft-tip" },
+          h("strong", null, "\u0413\u0434\u0435 \u043D\u0430\u0439\u0442\u0438 \u043D\u043E\u043C\u0435\u0440?"),
+          h(
+            "p",
+            null,
+            "\u041D\u0430 \u0437\u0430\u0432\u043E\u0434\u0441\u043A\u043E\u0439 \u0442\u0430\u0431\u043B\u0438\u0447\u043A\u0435 \u0438\u0449\u0438\u0442\u0435 S/N \u0438\u043B\u0438 Serial No. \u0415\u0441\u043B\u0438 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044C \u0437\u0430\u043C\u0435\u043D\u0438\u043B\u0438, \u0443\u043A\u0430\u0436\u0438\u0442\u0435 \u043D\u043E\u043C\u0435\u0440 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043D\u043E\u0433\u043E \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043B\u044F."
+          )
         )
       ),
       h(
         "div",
         null,
+        h("h3", null, "\u0422\u0435\u0445\u043D\u0438\u043A\u0430 \u0438 \u0434\u0435\u0442\u0430\u043B\u044C"),
         h(
           "div",
           { class: "draft-fields" },
           fields.map((f) => h("label", null, f.label, f.input))
         ),
-        inquiryForm(message, () => {
-          try {
-            sessionStorage.removeItem(draftKey);
-          } catch {
-          }
-        }),
-        h("button", { type: "button", class: "link-btn", onClick: copy }, "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0437\u0430\u043F\u0440\u043E\u0441"),
+        inquiryForm(
+          message,
+          () => {
+            try {
+              sessionStorage.removeItem(draftKey);
+            } catch {
+            }
+          },
+          draftKey
+        ),
+        h(
+          "details",
+          { class: "copy-request" },
+          h("summary", null, "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u043F\u0440\u043E\u0441 \u0441\u0430\u043C\u043E\u0441\u0442\u043E\u044F\u0442\u0435\u043B\u044C\u043D\u043E"),
+          h("button", { type: "button", class: "link-btn", onClick: copy }, "\u0421\u043A\u043E\u043F\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0442\u0435\u043A\u0441\u0442 \u0434\u043B\u044F \u043F\u0435\u0440\u0435\u043F\u0438\u0441\u043A\u0438")
+        ),
         status,
         fallback2
       )
@@ -2475,7 +2760,15 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
           { class: "intro-text" },
           "\u0423\u043A\u0430\u0436\u0438\u0442\u0435 \u0430\u0440\u0442\u0438\u043A\u0443\u043B \u0438\u043B\u0438 \u0434\u0430\u043D\u043D\u044B\u0435 \u0441 \u0437\u0430\u0432\u043E\u0434\u0441\u043A\u043E\u0439 \u0442\u0430\u0431\u043B\u0438\u0447\u043A\u0438. \u041F\u043E \u043D\u0438\u043C \u0441\u043F\u0435\u0446\u0438\u0430\u043B\u0438\u0441\u0442 \u043F\u0440\u043E\u0432\u0435\u0440\u0438\u0442 \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u044C \u0434\u0435\u0442\u0430\u043B\u0438."
         ),
-        requestDraft("", reference),
+        requestDraft(
+          "",
+          reference,
+          (/* @__PURE__ */ new Map([
+            ["fit", "\u041F\u0440\u043E\u0432\u0435\u0440\u043A\u0430 \u0441\u043E\u0432\u043C\u0435\u0441\u0442\u0438\u043C\u043E\u0441\u0442\u0438"],
+            ["price", "\u0417\u0430\u043F\u0440\u043E\u0441 \u0446\u0435\u043D\u044B"],
+            ["delivery", "\u0423\u0442\u043E\u0447\u043D\u0435\u043D\u0438\u0435 \u0441\u0440\u043E\u043A\u0430 \u043F\u043E\u0441\u0442\u0430\u0432\u043A\u0438"]
+          ])).get(query.get("purpose"))
+        ),
         h(
           "div",
           { class: "preparation-grid" },
@@ -2883,16 +3176,39 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
         h(
           "div",
           { class: "part-extra" },
-          data2.details?.imageUrl ? h("img", {
-            class: "part-photo",
-            src: data2.details.imageUrl,
-            alt: part.name,
-            referrerpolicy: "no-referrer",
-            loading: "lazy",
-            onError: (event) => {
-              event.currentTarget.hidden = true;
-            }
-          }) : null,
+          data2.details?.imageUrl ? h(
+            "button",
+            {
+              type: "button",
+              class: "zoom-photo",
+              "aria-label": "\u0423\u0432\u0435\u043B\u0438\u0447\u0438\u0442\u044C \u0444\u043E\u0442\u043E \u0434\u0435\u0442\u0430\u043B\u0438",
+              onClick: () => {
+                const dialog = h(
+                  "dialog",
+                  { class: "photo-dialog", "aria-label": part.name },
+                  h(
+                    "button",
+                    { type: "button", class: "btn btn--ghost", onClick: () => dialog.close() },
+                    "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
+                  ),
+                  h("img", { src: data2.details.imageUrl, alt: part.name, referrerpolicy: "no-referrer" })
+                );
+                document.body.append(dialog);
+                dialog.addEventListener("close", () => dialog.remove(), { once: true });
+                dialog.showModal();
+              }
+            },
+            h("img", {
+              class: "part-photo",
+              src: data2.details.imageUrl,
+              alt: part.name,
+              referrerpolicy: "no-referrer",
+              loading: "lazy",
+              onError: (event) => {
+                event.currentTarget.parentElement.hidden = true;
+              }
+            })
+          ) : null,
           data2.details?.description ? h("p", null, data2.details.description) : null,
           fitBadge(details.fitsVehicle, part),
           h(
@@ -2983,7 +3299,7 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
   function fitBadge(fits, part) {
     const mine = vehicleStore.get();
     if (!mine) {
-      const query = new URLSearchParams({ brand: part.brand, article: part.article });
+      const query = new URLSearchParams({ purpose: "fit", brand: part.brand, article: part.article });
       return h(
         "a",
         { class: "fit fit--unknown", href: "/selection?" + query, "data-link": true },
@@ -3023,7 +3339,11 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
         row.scrollIntoView({ block: "center" });
       }
     } : {
-      href: "/selection?" + new URLSearchParams({ brand: part.brand, article: part.article }),
+      href: "/selection?" + new URLSearchParams({
+        purpose: deliveryFirst ? "delivery" : "price",
+        brand: part.brand,
+        article: part.article
+      }),
       "data-link": true
     };
     return h(
@@ -3198,6 +3518,14 @@ input[type=file]::file-selector-button {background:white;color:var(--brand);bord
     /** @type {HTMLElement} */
     document.getElementById("main")
   );
+  var up = h("button", { class: "scroll-up", hidden: true, type: "button", "aria-label": "\u0412 \u043D\u0430\u0447\u0430\u043B\u043E \u0441\u0442\u0440\u0430\u043D\u0438\u0446\u044B", onClick: () => {
+    window.scrollTo(0, 0);
+    document.getElementById("main").focus({ preventScroll: true });
+  } });
+  document.body.append(up);
+  window.addEventListener("scroll", () => {
+    up.hidden = window.scrollY < window.innerHeight * 1.3;
+  }, { passive: true });
 })();
 </script></body>
 </html>
